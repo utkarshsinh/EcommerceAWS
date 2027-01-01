@@ -16,6 +16,11 @@ public class ECommerceEcsCdkApp {
                 .region("us-east-1")
                 .build();
 
+        defineStacks(app, environment);
+        app.synth();
+    }
+
+    static void defineStacks(App app, Environment environment) {
         Map<String, String> infraTags = new HashMap<>();
         infraTags.put("team", "SiecolaCode");
         infraTags.put("cost", "ECommerceInfra");
@@ -61,8 +66,6 @@ public class ECommerceEcsCdkApp {
         productsServiceStack.addDependency(clusterStack);
         productsServiceStack.addDependency(nlbStack);
         productsServiceStack.addDependency(ecrStack);
-
-        app.synth();
     }
 }
 
